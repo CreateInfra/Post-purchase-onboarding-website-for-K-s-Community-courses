@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K's Community — Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #080808;
+    --white: #f0ede8;
+    --dim: #8a8582;
+    --accent: #c8a96e;
+    --card-bg: #111110;
+    --border: rgba(200,169,110,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(8,8,8,0.97), transparent);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-back {
+    font-size: 13px;
+    color: var(--dim);
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s ease;
+    background: none;
+    border: none;
+  }
+
+  .nav-back:hover { color: var(--accent); }
+  .nav-back.visible { display: flex; }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* SELECTOR PAGE */
+  .selector {
+    min-height: 100vh;
+    padding: 140px 48px 80px;
+  }
+
+  .selector-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .selector-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .selector-title span { color: var(--accent); }
+
+  .selector-sub {
+    font-size: 16px;
+    color: var(--dim);
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 64px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.8s;
+  }
+
+  .course-select-card {
+    background: var(--card-bg);
+    padding: 40px 32px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    position: relative;
+  }
+
+  .course-select-card:hover { background: #161614; }
+  .course-select-card:hover .card-number { color: var(--accent); }
+  .course-select-card:hover .card-arrow { color: var(--accent); transform: translate(3px, -3px); }
+
+  .card-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: #3a3a37;
+    margin-bottom: 20px;
+    transition: color 0.3s ease;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    margin-bottom: 16px;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+    color: var(--dim);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .card-arrow {
+    position: absolute;
+    bottom: 28px;
+    right: 28px;
+    font-size: 18px;
+    color: var(--border);
+    transition: all 0.3s ease;
+  }
+
+  /* DASHBOARD PAGE */
+  .dashboard {
+    min-height: 100vh;
+    padding: 120px 48px 80px;
+  }
+
+  .dash-hero {
+    margin-bottom: 80px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dash-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .dash-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  .dash-title span { color: var(--accent); }
+
+  .dash-welcome {
+    font-size: 16px;
+    color: var(--dim);
+    font-weight: 300;
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  /* SECTION BLOCKS */
+  .dash-section {
+    margin-bottom: 72px;
+  }
+
+  .dash-section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .dash-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    letter-spacing: 0.03em;
+    margin-bottom: 32px;
+  }
+
+  /* INCLUDES LIST */
+  .includes-list {
+    list-style: none;
+    border: 1px solid var(--border);
+  }
+
+  .includes-list li {
+    padding: 18px 28px;
+    font-size: 15px;
+    font-weight: 400;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: background 0.2s ease;
+  }
+
+  .includes-list li:last-child { border-bottom: none; }
+  .includes-list li:hover { background: var(--card-bg); }
+
+  .includes-list li::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin-top: 9px;
+    flex-shrink: 0;
+  }
+
+  /* QUICK START */
+  .quickstart-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .qs-step {
+    background: var(--card-bg);
+    padding: 28px 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    transition: background 0.2s ease;
+  }
+
+  .qs-step:hover { background: #161614; }
+
+  .qs-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--accent);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .qs-content {}
+
+  .qs-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .qs-desc {
+    font-size: 13px;
+    color: var(--dim);
+    font-weight: 300;
+  }
+
+  /* NAVIGATION GUIDE */
+  .nav-guide {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 40px;
+  }
+
+  .nav-guide p {
+    font-size: 15px;
+    color: var(--dim);
+    font-weight: 300;
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+
+  .screenshot-wrap {
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .screenshot-wrap img {
+    width: 100%;
+    max-width: 320px;
+    display: block;
+  }
+
+  .screenshot-caption {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 10px;
+  }
+
+  .nav-note {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-left: 2px solid var(--accent);
+    background: rgba(200,169,110,0.05);
+    font-size: 14px;
+    color: var(--dim);
+    font-weight: 300;
+  }
+
+  /* COMMUNITY APPS */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .app-card {
+    background: var(--card-bg);
+    padding: 32px 28px;
+    transition: background 0.3s ease;
+  }
+
+  .app-card:hover { background: #161614; }
+
+  .app-category {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .app-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+
+  .app-desc {
+    font-size: 13px;
+    color: var(--dim);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* UPSELL */
+  .upsell {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .upsell::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(200,169,110,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .upsell-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .upsell-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: 0.03em;
+    margin-bottom: 16px;
+  }
+
+  .upsell-desc {
+    font-size: 15px;
+    color: var(--dim);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  .upsell-desc strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 36px;
+    background: var(--accent);
+    color: var(--black);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 80px;
+  }
+
+  footer span { font-size: 13px; color: var(--dim); }
+
+  footer a {
+    font-size: 13px;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  footer a:hover { color: var(--accent); }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 0 72px 0;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .selector { padding: 110px 24px 60px; }
+    .dashboard { padding: 100px 24px 60px; }
+    .nav-guide { padding: 28px 24px; }
+    .upsell { padding: 36px 24px; }
+    footer { padding: 28px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" id="navLogo">K<span>'</span>S COMMUNITY</a>
+  <button class="nav-back" id="backBtn">&#8592; Choose a different course</button>
+</nav>
+
+<!-- PAGE 1: SELECTOR -->
+<div class="page active" id="page-selector">
+  <section class="selector">
+    <p class="selector-eyebrow">Welcome to K's Community</p>
+    <h1 class="selector-title">Select<br><span>Your Course.</span></h1>
+    <p class="selector-sub">Click the course you purchased to get your personalized onboarding.</p>
+
+    <div class="cards-grid">
+      <div class="course-select-card" data-course="masterclass">
+        <p class="card-number">01</p>
+        <span class="card-tag">Masterclass</span>
+        <h3 class="card-name">Built to Be Noticed: The Full Masterclass</h3>
+        <p class="card-desc">The complete system. Every course included plus exclusive add-ons.</p>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="course-select-card" data-course="skincare">
+        <p class="card-number">02</p>
+        <span class="card-tag">Skincare</span>
+        <h3 class="card-name">Skincare Stack for Men</h3>
+        <p class="card-desc">Beginner to advanced. Clear skin from scratch. Most products under $15.</p>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="course-select-card" data-course="jaw">
+        <p class="card-number">03</p>
+        <span class="card-tag">Face Structure</span>
+        <h3 class="card-name">Jawline & Face Structure</h3>
+        <p class="card-desc">Real methods that build definition over time. No surgery, no gimmicks.</p>
+        <span class="card-arrow">↗</span>
+      </div>
+      <div class="course-select-card" data-course="hair">
+        <p class="card-number">04</p>
+        <span class="card-tag">Hair</span>
+        <h3 class="card-name">Hair Maxxing</h3>
+        <p class="card-desc">Style, growth, density. Everything that actually works.</p>
+        <span class="card-arrow">↗</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>K's Community &copy; 2025</span>
+    <a href="https://whop.com/joined/spec-course/" target="_blank">Back to Whop</a>
+  </footer>
+</div>
+
+<!-- PAGE 2: DASHBOARD -->
+<div class="page" id="page-dashboard">
+  <section class="dashboard">
+
+    <!-- HERO -->
+    <div class="dash-hero reveal">
+      <p class="dash-eyebrow" id="dash-eyebrow">Welcome</p>
+      <h1 class="dash-title" id="dash-title">Loading...</h1>
+      <p class="dash-welcome" id="dash-welcome"></p>
+    </div>
+
+    <!-- WHAT'S INSIDE -->
+    <div class="dash-section reveal">
+      <p class="dash-section-label">What's Inside</p>
+      <h2 class="dash-section-title">Your Course Includes</h2>
+      <ul class="includes-list" id="includes-list"></ul>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 72 HOUR QUICK START -->
+    <div class="dash-section reveal">
+      <p class="dash-section-label">Your First Move</p>
+      <h2 class="dash-section-title">72-Hour Quick Start</h2>
+      <div class="quickstart-steps">
+        <div class="qs-step">
+          <div class="qs-num">1</div>
+          <div class="qs-content">
+            <div class="qs-title">Log into Whop and watch Lesson 1 right now.</div>
+            <div class="qs-desc">Do not read ahead. Do not skip. Watch Lesson 1 first. That is the foundation everything else builds on.</div>
+          </div>
+        </div>
+        <div class="qs-step">
+          <div class="qs-num">2</div>
+          <div class="qs-content">
+            <div class="qs-title">Take clear before photos today.</div>
+            <div class="qs-desc">Front, side, close-ups. Save them somewhere safe. You will want these in 30, 60, and 90 days.</div>
+          </div>
+        </div>
+        <div class="qs-step">
+          <div class="qs-num">3</div>
+          <div class="qs-content">
+            <div class="qs-title">Complete the quick assessment in Lesson 1.</div>
+            <div class="qs-desc">It takes less than 5 minutes and tells you exactly where to focus first. Do not skip it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- COMMUNITY APPS -->
+    <div class="dash-section reveal">
+      <p class="dash-section-label">The Community</p>
+      <h2 class="dash-section-title">You're Not Here Alone.</h2>
+      <div class="apps-grid">
+        <div class="app-card">
+          <p class="app-category">The Feed</p>
+          <h3 class="app-name">Updates & Changes</h3>
+          <p class="app-desc">When course content gets updated or improved, it gets posted here first. Check it regularly so you are always working with the latest version.</p>
+        </div>
+        <div class="app-card">
+          <p class="app-category">The Feed</p>
+          <h3 class="app-name">Announcements</h3>
+          <p class="app-desc">General announcements for the community. New drops, important notices, and anything you need to know about K's Community.</p>
+        </div>
+        <div class="app-card">
+          <p class="app-category">The Network</p>
+          <h3 class="app-name">Community Chat</h3>
+          <p class="app-desc">Open chat for all members. Ask questions on anything covered in the courses, share what's working, and connect with other guys going through the same process.</p>
+        </div>
+        <div class="app-card">
+          <p class="app-category">The Network</p>
+          <h3 class="app-name">Feedback & Help Board</h3>
+          <p class="app-desc">Think something is missing from the course? Want a topic covered in more depth? Post it here. This directly shapes what gets built next.</p>
+        </div>
+        <div class="app-card">
+          <p class="app-category">The Network</p>
+          <h3 class="app-name">Community Wins</h3>
+          <p class="app-desc">Post your progress and results here. Before and afters, milestones, anything that shows the work paying off. This is the most important section in the community.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- UPSELL (hidden for masterclass) -->
+    <div class="dash-section reveal" id="upsell-section">
+      <p class="dash-section-label">Level Up</p>
+      <h2 class="dash-section-title">Want the Full Transformation?</h2>
+      <div class="upsell">
+        <p class="upsell-desc" id="upsell-desc"></p>
+        <a class="btn-primary" href="/cdn-cgi/l/email-protection#a8cbdacdc9dccdc1c6cedac9c9e8cfc5c9c1c486cbc7c597dbddcac2cdcbdc95fdd8cfdac9cccd88ecc1dbcbc7ddc6dc88facdd9ddcddbdc">Message Me for Discount</a>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <span>K's Community &copy; 2025</span>
+    <a href="https://whop.com/joined/spec-course/" target="_blank">Back to Whop</a>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  var courses = {
+    masterclass: {
+      eyebrow: "You're in. Welcome to the full system.",
+      title: "You Now Have<br><span>Everything.</span>",
+      welcome: "You now have the complete system. No more guessing. No more piecing together random advice from the internet. Every method, every routine, every system is right here. Work through it in order. Trust the process.",
+      includes: [
+        "Built to Be Noticed: The Full Masterclass",
+        "Skincare Stack for Men — Full Guide",
+        "Jawline & Face Structure: Complete Guide",
+        "Hair Maxxing: Style, Growth & Density",
+        "Exclusive Add-On: Body Composition for Aesthetics",
+        "Exclusive Add-On: Fashion & Style for Your Face Shape",
+        "Lifetime access to all future updates"
+      ],
+      upsell: false
+    },
+    skincare: {
+      eyebrow: "Welcome to the club.",
+      title: "Your Skincare<br><span>System Starts Now.</span>",
+      welcome: "You have the exact system I used to fix bad acne and wasted money on random products. It works. Follow it in order, do not skip the basics, and give it time. The results are real.",
+      includes: [
+        "Skin type identification and root cause fixes",
+        "Beginner routine that clears acne and texture",
+        "Targeted treatments for hyperpigmentation and oiliness",
+        "Advanced actives explained simply",
+        "Cheap product list — most products under $15",
+        "4-week photo tracking system",
+        "Lifetime access"
+      ],
+      upsell: true,
+      upsellDesc: "You already have the Skincare Stack. Upgrade to <strong>Built to Be Noticed: The Full Masterclass</strong> and get the Jawline, Hair, and two exclusive add-ons included. Because you already bought this course, message me with proof of purchase and I will send you a special discount code."
+    },
+    jaw: {
+      eyebrow: "Welcome to the club.",
+      title: "Your Face Structure<br><span>System Starts Now.</span>",
+      welcome: "You have the real methods. No surgery, no gimmicks, no garbage products. This is what actually builds definition over time. Work through it in order and track your progress from day one.",
+      includes: [
+        "Mewing technique done correctly",
+        "Jaw exercises that build mass",
+        "Posture fixes that improve your profile",
+        "Face fat reduction methods",
+        "Before and after tracking system",
+        "Lifetime access"
+      ],
+      upsell: true,
+      upsellDesc: "You already have the Jawline and Face Structure course. Upgrade to <strong>Built to Be Noticed: The Full Masterclass</strong> and get the Skincare, Hair, and two exclusive add-ons included. Because you already bought this course, message me with proof of purchase and I will send you a special discount code."
+    },
+    hair: {
+      eyebrow: "Welcome to the club.",
+      title: "Your Hair<br><span>System Starts Now.</span>",
+      welcome: "You have the guide every guy needed but nobody made. Wrong haircuts, wasted money on products, no real plan — that ends now. This is everything that actually works. Follow it from the start.",
+      includes: [
+        "Haircut recommendations for your face shape",
+        "Growth and density routine",
+        "Styling that instantly elevates your look",
+        "Products that actually deliver results",
+        "Mistakes that destroy hair health",
+        "Beginner to advanced — full progression",
+        "Lifetime access"
+      ],
+      upsell: true,
+      upsellDesc: "You already have Hair Maxxing. Upgrade to <strong>Built to Be Noticed: The Full Masterclass</strong> and get the Skincare, Jawline, and two exclusive add-ons included. Because you already bought this course, message me with proof of purchase and I will send you a special discount code."
+    }
+  };
+
+  function showDashboard(courseKey) {
+    var c = courses[courseKey];
+    if (!c) return;
+
+    document.getElementById('dash-eyebrow').textContent = c.eyebrow;
+    document.getElementById('dash-title').innerHTML = c.title;
+    document.getElementById('dash-welcome').textContent = c.welcome;
+
+    var list = document.getElementById('includes-list');
+    list.innerHTML = '';
+    c.includes.forEach(function(item) {
+      var li = document.createElement('li');
+      li.textContent = item;
+      list.appendChild(li);
+    });
+
+    var upsellSection = document.getElementById('upsell-section');
+    if (c.upsell) {
+      upsellSection.style.display = 'block';
+      document.getElementById('upsell-desc').innerHTML = c.upsellDesc;
+    } else {
+      upsellSection.style.display = 'none';
+    }
+
+
+
+    document.getElementById('page-selector').classList.remove('active');
+    document.getElementById('page-dashboard').classList.add('active');
+    document.getElementById('backBtn').classList.add('visible');
+    window.scrollTo(0, 0);
+
+    setTimeout(function() {
+      var reveals = document.querySelectorAll('#page-dashboard .reveal');
+      reveals.forEach(function(el) { el.classList.remove('visible'); });
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach(function(el) { obs.observe(el); });
+    }, 50);
+  }
+
+  function goHome() {
+    document.getElementById('page-dashboard').classList.remove('active');
+    document.getElementById('page-selector').classList.add('active');
+    document.getElementById('backBtn').classList.remove('visible');
+    window.scrollTo(0, 0);
+  }
+
+  // Attach card click listeners
+  document.querySelectorAll('.course-select-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      showDashboard(this.getAttribute('data-course'));
+    });
+  });
+
+  // Attach back button listeners
+  document.getElementById('backBtn').addEventListener('click', goHome);
+  document.getElementById('navLogo').addEventListener('click', goHome);
+
+  // Selector page scroll reveal
+  var selectorReveals = document.querySelectorAll('#page-selector .reveal');
+  var sObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        sObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  selectorReveals.forEach(function(el) { sObs.observe(el); });
+
+});
+</script>
+
+</body>
+</html>
